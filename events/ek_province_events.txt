@@ -670,6 +670,10 @@ province_event = {
 			fighters_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -686,6 +690,10 @@ province_event = {
 				}
 			}
 			ansei_guild_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -709,28 +717,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -741,7 +731,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.20 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.20 }
+				}
 			}
 		}
 	}
@@ -751,28 +761,15 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
+			OR = {
+				region = nirn_tamriel_skyrim
+				region = nirn_tamriel_hammerfell
+				region = nirn_yokuda
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -783,7 +780,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.20 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.20 }
+				}
 			}
 		}
 	}
@@ -856,6 +873,10 @@ province_event = {
 			fighters_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -872,6 +893,10 @@ province_event = {
 				}
 			}
 			ansei_guild_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -895,28 +920,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -927,7 +934,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.30 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.30 }
+				}
 			}
 		}
 	}
@@ -937,28 +964,15 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
+			OR = {
+				region = nirn_tamriel_skyrim
+				region = nirn_tamriel_hammerfell
+				region = nirn_yokuda
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -969,7 +983,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.30 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.30 }
+				}
 			}
 		}
 	}
@@ -1042,6 +1076,10 @@ province_event = {
 			mercantile_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			mercantile_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -1065,18 +1103,19 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireMerchantsTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
+					has_any_quest = no
+					is_society_grandmaster = no
+					NOT = { has_character_modifier = quest_cooldown_timer }
+					is_adult = yes
+					prisoner = no
+					is_inaccessible_trigger = no
+					NOT = {
+						owns = ROOT
+					}
 				}
 			}
 		}
@@ -1084,62 +1123,21 @@ province_event = {
 			factor = 10
 		}
 		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
 					}
+					society_quest_event = { id = ekguildquests.40 }
 				}
-				society_quest_event = { id = ekguildquests.40 }
-			}
-		}
-	}
-	
-	## Hire Cultural Guild
-	option = {
-		name = HireCulturalGuild
-		custom_tooltip = { text = HireMerchantsTooltip }
-		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
-			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
-					}
-				}
-				society_quest_event = { id = ekguildquests.40 }
 			}
 		}
 	}
@@ -1149,10 +1147,7 @@ province_event = {
 		name = HireSelf
 		trigger = {
 			owner = {
-				OR = {
-					society_member_of = event_target:generic_guild
-					society_member_of = event_target:cultural_guild
-				}
+				society_member_of = event_target:generic_guild
 				has_any_quest = no
 				is_adult = yes
 				prisoner = no
@@ -1212,6 +1207,10 @@ province_event = {
 			fighters_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -1228,6 +1227,10 @@ province_event = {
 				}
 			}
 			ansei_guild_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -1251,28 +1254,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -1283,7 +1268,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.50 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.50 }
+				}
 			}
 		}
 	}
@@ -1293,28 +1298,15 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
+			OR = {
+				region = nirn_tamriel_skyrim
+				region = nirn_tamriel_hammerfell
+				region = nirn_yokuda
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -1325,7 +1317,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.50 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.50 }
+				}
 			}
 		}
 	}
@@ -1398,6 +1410,10 @@ province_event = {
 			fighters_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -1414,6 +1430,10 @@ province_event = {
 				}
 			}
 			ansei_guild_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -1437,28 +1457,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -1469,7 +1471,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.60 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.60 }
+				}
 			}
 		}
 	}
@@ -1479,28 +1501,15 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
+			OR = {
+				region = nirn_tamriel_skyrim
+				region = nirn_tamriel_hammerfell
+				region = nirn_yokuda
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -1511,7 +1520,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.60 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.60 }
+				}
 			}
 		}
 	}
@@ -1582,6 +1611,10 @@ province_event = {
 			fighters_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -1598,6 +1631,10 @@ province_event = {
 				}
 			}
 			ansei_guild_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -1621,28 +1658,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 75 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -1653,7 +1672,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.70 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.70 }
+				}
 			}
 		}
 	}
@@ -1663,28 +1702,15 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 75 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
+			OR = {
+				region = nirn_tamriel_skyrim
+				region = nirn_tamriel_hammerfell
+				region = nirn_yokuda
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -1695,7 +1721,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.70 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.70 }
+				}
 			}
 		}
 	}
@@ -1768,6 +1814,10 @@ province_event = {
 			fighters_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -1784,6 +1834,10 @@ province_event = {
 				}
 			}
 			ansei_guild_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -1807,28 +1861,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -1839,7 +1875,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.80 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.80 }
+				}
 			}
 		}
 	}
@@ -1849,28 +1905,15 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
+			OR = {
+				region = nirn_tamriel_skyrim
+				region = nirn_tamriel_hammerfell
+				region = nirn_yokuda
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -1881,7 +1924,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.80 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.80 }
+				}
 			}
 		}
 	}
@@ -1954,6 +2017,10 @@ province_event = {
 			fighters_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -1970,6 +2037,10 @@ province_event = {
 				}
 			}
 			ansei_guild_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -1993,28 +2064,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -2025,7 +2078,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.90 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.90 }
+				}
 			}
 		}
 	}
@@ -2035,28 +2108,15 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
+			OR = {
+				region = nirn_tamriel_skyrim
+				region = nirn_tamriel_hammerfell
+				region = nirn_yokuda
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -2067,7 +2127,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.90 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.90 }
+				}
 			}
 		}
 	}
@@ -2137,6 +2217,10 @@ province_event = {
 			thieves_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			thieves_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -2150,6 +2234,10 @@ province_event = {
 				}
 			}
 			camonna_tong_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			thieves_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -2173,28 +2261,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireThievesTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -2205,7 +2275,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.100 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.100 }
+				}
 			}
 		}
 	}
@@ -2215,28 +2305,18 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireThievesTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
+			OR = {
+				region = nirn_tamriel_morrowind
+				owner = { culture = dunmer }
+				AND = {
+					region = nirn_tamriel
+					culture = dunmer
 				}
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -2247,7 +2327,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.100 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.100 }
+				}
 			}
 		}
 	}
@@ -2317,6 +2417,10 @@ province_event = {
 			thieves_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			thieves_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -2330,6 +2434,10 @@ province_event = {
 				}
 			}
 			camonna_tong_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			thieves_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -2353,28 +2461,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireThievesTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -2385,7 +2475,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.110 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.110 }
+				}
 			}
 		}
 	}
@@ -2395,28 +2505,18 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireThievesTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
+			OR = {
+				region = nirn_tamriel_morrowind
+				owner = { culture = dunmer }
+				AND = {
+					region = nirn_tamriel
+					culture = dunmer
 				}
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -2427,7 +2527,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.110 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.110 }
+				}
 			}
 		}
 	}
@@ -2500,6 +2620,10 @@ province_event = {
 			mercantile_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			mercantile_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -2523,18 +2647,19 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireMerchantsTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
+					has_any_quest = no
+					is_society_grandmaster = no
+					NOT = { has_character_modifier = quest_cooldown_timer }
+					is_adult = yes
+					prisoner = no
+					is_inaccessible_trigger = no
+					NOT = {
+						owns = ROOT
+					}
 				}
 			}
 		}
@@ -2542,62 +2667,21 @@ province_event = {
 			factor = 10
 		}
 		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
 					}
+					society_quest_event = { id = ekguildquests.120 }
 				}
-				society_quest_event = { id = ekguildquests.120 }
-			}
-		}
-	}
-	
-	## Hire Cultural Guild
-	option = {
-		name = HireCulturalGuild
-		custom_tooltip = { text = HireMerchantsTooltip }
-		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
-			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
-					}
-				}
-				society_quest_event = { id = ekguildquests.120 }
 			}
 		}
 	}
@@ -2607,10 +2691,7 @@ province_event = {
 		name = HireSelf
 		trigger = {
 			owner = {
-				OR = {
-					society_member_of = event_target:generic_guild
-					society_member_of = event_target:cultural_guild
-				}
+				society_member_of = event_target:generic_guild
 				has_any_quest = no
 				is_adult = yes
 				prisoner = no
@@ -2781,6 +2862,10 @@ province_event = {
 			mercantile_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			mercantile_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -2802,18 +2887,19 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireMerchantsTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
+					has_any_quest = no
+					is_society_grandmaster = no
+					NOT = { has_character_modifier = quest_cooldown_timer }
+					is_adult = yes
+					prisoner = no
+					is_inaccessible_trigger = no
+					NOT = {
+						owns = ROOT
+					}
 				}
 			}
 		}
@@ -2821,62 +2907,21 @@ province_event = {
 			factor = 10
 		}
 		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
 					}
+					society_quest_event = { id = ekguildquests.150 }
 				}
-				society_quest_event = { id = ekguildquests.150 }
-			}
-		}
-	}
-	
-	## Hire Cultural Guild
-	option = {
-		name = HireCulturalGuild
-		custom_tooltip = { text = HireMerchantsTooltip }
-		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
-			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
-					}
-				}
-				society_quest_event = { id = ekguildquests.150 }
 			}
 		}
 	}
@@ -2886,10 +2931,7 @@ province_event = {
 		name = HireSelf
 		trigger = {
 			owner = {
-				OR = {
-					society_member_of = event_target:generic_guild
-					society_member_of = event_target:cultural_guild
-				}
+				society_member_of = event_target:generic_guild
 				has_any_quest = no
 				is_adult = yes
 				prisoner = no
@@ -3232,6 +3274,10 @@ province_event = {
 			fighters_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		if = {
 			limit = {
@@ -3248,6 +3294,10 @@ province_event = {
 				}
 			}
 			ansei_guild_tamriel = { save_event_target_as = cultural_guild }
+		}
+		
+		else = {
+			fighters_guild_tamriel = { save_event_target_as = cultural_guild }
 		}
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -3271,28 +3321,10 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 75 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 10
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -3303,7 +3335,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.180 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		hidden_tooltip = {
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.180 }
+				}
 			}
 		}
 	}
@@ -3313,28 +3365,15 @@ province_event = {
 		name = HireCulturalGuild
 		custom_tooltip = { text = HireFightersTooltip }
 		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
 			owner = { wealth = 75 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
+			OR = {
+				region = nirn_tamriel_skyrim
+				region = nirn_tamriel_hammerfell
+				region = nirn_yokuda
 			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
+			event_target:cultural_guild = {
+				society_is_active = yes
+				any_society_member = {
 					has_any_quest = no
 					is_society_grandmaster = no
 					NOT = { has_character_modifier = quest_cooldown_timer }
@@ -3345,7 +3384,27 @@ province_event = {
 						owns = ROOT
 					}
 				}
-				society_quest_event = { id = ekguildquests.180 }
+			}
+		}
+		ai_chance = {
+			factor = 15 #The AI prefers to use its cultural guild
+		}
+		hidden_tooltip = {
+			event_target:cultural_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
+					}
+					society_quest_event = { id = ekguildquests.180 }
+				}
 			}
 		}
 	}
@@ -3568,6 +3627,10 @@ province_event = {
 			mages_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			mages_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -3591,18 +3654,19 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireMagesTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
+					has_any_quest = no
+					is_society_grandmaster = no
+					NOT = { has_character_modifier = quest_cooldown_timer }
+					is_adult = yes
+					prisoner = no
+					is_inaccessible_trigger = no
+					NOT = {
+						owns = ROOT
+					}
 				}
 			}
 		}
@@ -3610,62 +3674,21 @@ province_event = {
 			factor = 10
 		}
 		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
 					}
+					society_quest_event = { id = ekguildquests.190 }
 				}
-				society_quest_event = { id = ekguildquests.190 }
-			}
-		}
-	}
-	
-	## Hire Cultural Guild
-	option = {
-		name = HireCulturalGuild
-		custom_tooltip = { text = HireMagesTooltip }
-		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
-			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
-					}
-				}
-				society_quest_event = { id = ekguildquests.190 }
 			}
 		}
 	}
@@ -3675,10 +3698,7 @@ province_event = {
 		name = HireSelf
 		trigger = {
 			owner = {
-				OR = {
-					society_member_of = event_target:generic_guild
-					society_member_of = event_target:cultural_guild
-				}
+				society_member_of = event_target:generic_guild
 				has_any_quest = no
 				is_adult = yes
 				prisoner = no
@@ -3738,6 +3758,10 @@ province_event = {
 			scenarist_guild_akavir = { save_event_target_as = generic_guild }
 		}
 		
+		else = {
+			scenarist_guild_tamriel = { save_event_target_as = generic_guild }
+		}
+		
 		# Check which cultural guild can be called
 		
 		# Assuming the character can deal with the infestation themselves, should the AI do it?
@@ -3761,18 +3785,19 @@ province_event = {
 		name = HireGenericGuild
 		custom_tooltip = { text = HireScenaristsTooltip }
 		trigger = {
-			event_target:generic_guild = { society_is_active = yes }
 			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:generic_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
+			event_target:generic_guild = {
+				society_is_active = yes
+				any_society_member = {
+					has_any_quest = no
+					is_society_grandmaster = no
+					NOT = { has_character_modifier = quest_cooldown_timer }
+					is_adult = yes
+					prisoner = no
+					is_inaccessible_trigger = no
+					NOT = {
+						owns = ROOT
+					}
 				}
 			}
 		}
@@ -3780,62 +3805,21 @@ province_event = {
 			factor = 10
 		}
 		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:generic_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
+			event_target:generic_guild = {
+				random_society_member = {
+					limit = {
+						has_any_quest = no
+						is_society_grandmaster = no
+						NOT = { has_character_modifier = quest_cooldown_timer }
+						is_adult = yes
+						prisoner = no
+						is_inaccessible_trigger = no
+						NOT = {
+							owns = ROOT
+						}
 					}
+					society_quest_event = { id = ekguildquests.200 }
 				}
-				society_quest_event = { id = ekguildquests.200 }
-			}
-		}
-	}
-	
-	## Hire Cultural Guild
-	option = {
-		name = HireCulturalGuild
-		custom_tooltip = { text = HireScenaristsTooltip }
-		trigger = {
-			event_target:cultural_guild = { society_is_active = yes }
-			owner = { wealth = 50 }
-			any_society_member = {
-				society_member_of = event_target:cultural_guild
-				has_any_quest = no
-				is_society_grandmaster = no
-				NOT = { has_character_modifier = quest_cooldown_timer }
-				is_adult = yes
-				prisoner = no
-				is_inaccessible_trigger = no
-				NOT = {
-					owns = ROOT
-				}
-			}
-		}
-		ai_chance = {
-			factor = 15 #The AI prefers to use its cultural guild
-		}
-		hidden_tooltip = {
-			random_society_member = {
-				limit = {
-					society_member_of = event_target:cultural_guild
-					has_any_quest = no
-					is_society_grandmaster = no
-					NOT = { has_character_modifier = quest_cooldown_timer }
-					is_adult = yes
-					prisoner = no
-					is_inaccessible_trigger = no
-					NOT = {
-						owns = ROOT
-					}
-				}
-				society_quest_event = { id = ekguildquests.200 }
 			}
 		}
 	}
@@ -3845,10 +3829,7 @@ province_event = {
 		name = HireSelf
 		trigger = {
 			owner = {
-				OR = {
-					society_member_of = event_target:generic_guild
-					society_member_of = event_target:cultural_guild
-				}
+				society_member_of = event_target:generic_guild
 				has_any_quest = no
 				is_adult = yes
 				prisoner = no
